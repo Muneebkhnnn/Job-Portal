@@ -7,6 +7,12 @@ import userRoute from "./routes/user.route.js";
 import companyRoute from "./routes/company.route.js";
 import jobRoute from "./routes/job.route.js";
 import applicationRoute from "./routes/application.route.js";
+import path from "path";
+
+app.use(express.static("frontend/dist"));
+app.get("*", (req, res) =>
+  res.sendFile(path.resolve("frontend", "dist", "index.html"))
+);
 
 dotenv.config({});
 
